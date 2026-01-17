@@ -1,55 +1,48 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: 1.0.0 → 1.0.0 (initial constitution)
+Modified principles: None (new constitution)
+Added sections: All sections added for initial constitution
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ updated
+  - .specify/templates/spec-template.md ✅ updated
+  - .specify/templates/tasks-template.md ✅ updated
+  - .specify/templates/commands/*.md ⚠ pending
+Follow-up TODOs: None
+-->
+
+# Console-Based Python Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Repository Structure
+All application code must reside inside the todo-app/ directory; root level is reserved for Spec-Kit-Plus governance artifacts only. This ensures clear separation between project intelligence and application code.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Python Project Setup
+Python projects must be initialized using uv inside todo-app/ directory with virtual environment management via uv. Applications must run from terminal/console environment to maintain simplicity and accessibility.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Atomic Task Governance
+Each feature/functionality must correspond to exactly one atomic task resulting in a single Git commit. Commit messages must follow conventional format: "chore: ..." for maintenance, "feat: ..." for features, "fix: ..." for bug fixes. Unrelated changes must never be combined in a single task.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Modularity Through Functions
+Code must be organized using functions for modularity with clear variable names (e.g., task_id, task_title). This promotes maintainability, readability, and follows Python best practices for beginners.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Error Handling and Data Persistence
+All file operations and user inputs must include proper error handling with try/except blocks. JSON persistence must use proper file handling with data saved after every change to prevent data loss.
 
-### [PRINCIPLE_6_NAME]
+### VI. Educational Approach
+Every implementation step must be incremental and educational with beginner-friendly concepts introduced gradually (variables → loops → functions → JSON). Code should include explanatory comments where beneficial for learning.
 
+## Coding Standards
+All code must follow PEP8 Python style guide with simple, readable CLI menus designed for beginner-friendliness. Each module or function must serve a clear, singular purpose to promote understanding and maintainability.
 
-[PRINCIPLE__DESCRIPTION]
+## Data Persistence & Analytics
+Application must use todos.json as the sole data store for all task information. Todos must be loaded on application startup and saved after every modification. Simple analytics must be calculated and stored: total todos, completed tasks, pending tasks, and completion percentage.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+All AI planning, tasking, and implementation must respect the Spec-Kit-Plus structure with specs/ containing formal specifications, history/ recording plan execution steps, adr/ storing architectural decision records, and prompt-history/ tracking AI interactions. Git history serves as the official project intelligence.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes all other practices and development guidelines. Any amendments require formal documentation, approval process, and migration plan. All tasks and implementations must verify compliance with these principles. Version control must follow semantic versioning, and all code reviews must validate adherence to these standards.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-17 | **Last Amended**: 2026-01-17
