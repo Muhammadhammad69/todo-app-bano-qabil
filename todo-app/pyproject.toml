@@ -1,0 +1,10 @@
+[project]
+name = "todo-app"
+version = "0.1.0"
+description = "Console-based todo application for managing daily tasks"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+todo-app = "main:main"
