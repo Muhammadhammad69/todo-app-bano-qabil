@@ -33,6 +33,11 @@ Run the application with:
 python main.py
 ```
 
+or Run the application with uv :
+```bash
+uv run main.py
+```
+
 Or if installed as a package:
 ```bash
 todo-app
