@@ -1,5 +1,6 @@
 import json
 import uuid
+import re
 from typing import Dict, List, Optional
 
 
@@ -166,16 +167,18 @@ def display_menu():
     print("\n" + "="*50)
     print("           CONSOLE-BASED TODO APPLICATION")
     print("="*50)
-    print("1. Add a new task")
-    print("2. View all tasks")
-    print("3. Update a task")
-    print("4. Delete a task")
-    print("5. Mark task as complete/incomplete")
-    print("6. Search tasks")
-    print("7. Filter tasks")
-    print("8. Sort tasks")
-    print("9. View analytics")
-    print("10. Exit")
+    print("1.  Add a new task")
+    print("2.  View all tasks")
+    print("3.  Update a task")
+    print("4.  Delete a task")
+    print("5.  Mark task as complete/incomplete")
+    print("6.  Search tasks")
+    print("7.  Filter tasks")
+    print("8.  Sort tasks")
+    print("9.  View analytics")
+    print("10. Add tags to task")
+    print("11. Remove tags from task")
+    print("12. Exit")
     print("-"*50)
 
 
@@ -198,9 +201,91 @@ def validate_tags(tags: List[str]) -> List[str]:
     validated_tags = []
     for tag in tags:
         clean_tag = tag.strip()
-        if clean_tag and clean_tag not in validated_tags:
+        # Validate tag name: only letters, numbers, spaces, hyphens, and underscores
+        if clean_tag and is_valid_tag_name(clean_tag) and clean_tag not in validated_tags:
             validated_tags.append(clean_tag)
     return validated_tags
+
+
+def is_valid_tag_name(tag_name: str) -> bool:
+    """
+    Validate that the tag name contains only allowed characters.
+
+    Args:
+        tag_name: The tag name to validate
+
+    Returns:
+        True if the tag name is valid, False otherwise
+    """
+    # Tag names can contain: letters, numbers, spaces, hyphens, and underscores
+    pattern = r'^[a-zA-Z0-9 _-]+$'
+    return bool(re.match(pattern, tag_name))
+
+
+def add_tags_to_task(task_id: str, new_tags: List[str]) -> bool:
+    """
+    Add tags to an existing task by ID.
+
+    Args:
+        task_id: The unique identifier of the task
+        new_tags: List of tags to add to the task
+
+    Returns:
+        True if tags were successfully added, False otherwise
+    """
+    task = find_task_by_id(task_id)
+    if not task:
+        return False
+
+    # Validate and clean the new tags
+    validated_new_tags = validate_tags(new_tags)
+
+    # Add only tags that are not already in the task
+    current_tags = set(task["tags"])
+    for tag in validated_new_tags:
+        if tag not in current_tags:
+            task["tags"].append(tag)
+
+    return True
+
+
+def remove_tags_from_task(task_id: str, tags_to_remove: List[str]) -> bool:
+    """
+    Remove specific tags from an existing task by ID.
+
+    Args:
+        task_id: The unique identifier of the task
+        tags_to_remove: List of tags to remove from the task
+
+    Returns:
+        True if tags were successfully removed, False otherwise
+    """
+    task = find_task_by_id(task_id)
+    if not task:
+        return False
+
+    # Remove specified tags from the task
+    for tag in tags_to_remove:
+        if tag in task["tags"]:
+            task["tags"].remove(tag)
+
+    return True
+
+
+def find_task_by_id(task_id: str) -> Optional[Dict]:
+    """
+    Find a task by its ID.
+
+    Args:
+        task_id: The unique identifier of the task
+
+    Returns:
+        The task object if found, None otherwise
+    """
+    for task in tasks:
+        if task["id"] == task_id:
+            return task
+    return None
 
 
 def get_user_input(prompt: str) -> str:
@@ -495,16 +580,100 @@ def main():
                 print(f"  Low Priority: {priority_counts['low']}")
                 print("="*40)
 
+       
+
         elif choice == 10:
+            # Add tags to task
+            if not tasks:
+                print("No tasks found to add tags to.")
+            else:
+                print("\nCurrent Tasks:")
+                for i, task in enumerate(tasks, 1):
+                    status = "✓" if task["completed"] else "○"
+                    print(f"{i}. [{status}] {task['title']} (ID: {task['id'][:8]}...)")
+
+                try:
+                    task_index = get_int_input("Enter the task number to add tags to: ") - 1
+                    if 0 <= task_index < len(tasks):
+                        task = tasks[task_index]
+                        print(f"Selected task: {task['title']}")
+
+                        tags_input = get_user_input("Enter tags to add (separated by commas): ")
+                        if tags_input.strip():
+                            new_tags = [tag.strip() for tag in tags_input.split(",")]
+
+                            # Attempt to add tags to the task
+                            success = add_tags_to_task(task["id"], new_tags)
+
+                            if success:
+                                print(f"Tags added successfully to task: {task['title']}")
+                                print(f"Updated tags: {', '.join(task['tags']) if task['tags'] else 'None'}")
+
+                                # Save tasks after modification
+                                if save_tasks(tasks):
+                                    print("Tasks saved successfully!")
+                            else:
+                                print("Failed to add tags to the task.")
+                        else:
+                            print("No tags provided.")
+                    else:
+                        print("Invalid task number!")
+                except ValueError:
+                    print("Invalid input!")
+
+        elif choice == 11:
+            # Remove tags from task
+            if not tasks:
+                print("No tasks found to remove tags from.")
+            else:
+                print("\nCurrent Tasks:")
+                for i, task in enumerate(tasks, 1):
+                    status = "✓" if task["completed"] else "○"
+                    print(f"{i}. [{status}] {task['title']} (ID: {task['id'][:8]}...)")
+
+                try:
+                    task_index = get_int_input("Enter the task number to remove tags from: ") - 1
+                    if 0 <= task_index < len(tasks):
+                        task = tasks[task_index]
+                        print(f"Selected task: {task['title']}")
+                        print(f"Current tags: {', '.join(task['tags']) if task['tags'] else 'None'}")
+
+                        if not task['tags']:
+                            print("This task has no tags to remove.")
+                            continue
+
+                        tags_input = get_user_input("Enter tags to remove (separated by commas): ")
+                        if tags_input.strip():
+                            tags_to_remove = [tag.strip() for tag in tags_input.split(",")]
+
+                            # Attempt to remove tags from the task
+                            success = remove_tags_from_task(task["id"], tags_to_remove)
+
+                            if success:
+                                print(f"Tags removed successfully from task: {task['title']}")
+                                print(f"Updated tags: {', '.join(task['tags']) if task['tags'] else 'None'}")
+
+                                # Save tasks after modification
+                                if save_tasks(tasks):
+                                    print("Tasks saved successfully!")
+                            else:
+                                print("Failed to remove tags from the task.")
+                        else:
+                            print("No tags provided to remove.")
+                    else:
+                        print("Invalid task number!")
+                except ValueError:
+                    print("Invalid input!")
+
+        elif choice == 12:
             # Exit
             print("Saving tasks and exiting...")
             if save_tasks(tasks):
                 print("Tasks saved successfully!")
             print("Thank you for using the Todo Application!")
             break
-
         else:
-            print(f"Choice {choice} is not implemented yet. Please select from 1-10.")
+            print(f"Choice {choice} is not implemented yet. Please select from 1-12.")
 
 
 if __name__ == "__main__":

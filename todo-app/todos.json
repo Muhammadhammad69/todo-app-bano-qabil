@@ -6,10 +6,9 @@
     "completed": false,
     "priority": "high",
     "tags": [
-      "python",
+      "coding",
       "cli",
-      "project",
-      "coding"
+      "python"
     ]
   },
   {
@@ -34,7 +33,10 @@
     "description": "Go through the AI course material on neural networks and complete practice exercises",
     "completed": false,
     "priority": "low",
-    "tags": []
+    "tags": [
+      "learning",
+      "python"
+    ]
   },
   {
     "id": "bd782855-0ed4-4d19-9c43-ec8ea54e738b",
@@ -42,6 +44,8 @@
     "description": "Buy weekly groceries including vegetables, fruits, dairy, and snacks.",
     "completed": false,
     "priority": "high",
-    "tags": []
+    "tags": [
+      "shopping"
+    ]
   }
 ]

@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- Python 3.11 + json, uuid, typing (001-todo-tags-categories)
+- JSON file (todos.json) (001-todo-tags-categories)
+
+## Recent Changes
+- 001-todo-tags-categories: Added Python 3.11 + json, uuid, typing
